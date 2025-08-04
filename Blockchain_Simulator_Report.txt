@@ -1,0 +1,93 @@
+
+Blockchain Simulator with Java Backend – Project Report
+-------------------------------------------------------
+
+Student: Harithik Sharma
+Domain: Blockchain + Java Backend + Frontend Integration
+Tools & Technologies: Java, HTML/CSS/JavaScript, CryptoJS, Elliptic.js, Eclipse IDE
+
+-------------------------------------------------------
+1. Introduction
+-------------------------------------------------------
+This project demonstrates the core functionalities of a simplified blockchain simulator 
+integrated with a Java backend. The application provides wallet generation, transaction 
+creation and signing, blockchain data visualization, and interactivity through a responsive 
+web interface.
+
+The project aims to help users understand how public/private keys, digital signatures, and 
+blockchain block structures work in real-world decentralized systems.
+
+-------------------------------------------------------
+2. Features Implemented
+-------------------------------------------------------
+
+🔐 Wallet Generation:
+- Uses Elliptic Curve Cryptography (secp256k1).
+- Public and private keys are generated on the frontend or via Java backend (/generate-wallet).
+
+✍️ Transaction Signing:
+- Users input transaction data and private keys to generate SHA-256 signatures.
+- Uses Java backend endpoint /sign-transaction to sign securely with private keys.
+
+🧱 Blockchain Visualization:
+- Each block shows index, timestamp, previous hash, hash, and transactions.
+- JSON file upload enables dynamic loading of the blockchain structure.
+
+🔎 Explorer with Modal Popups:
+- Modal opens on block click showing full block metadata.
+- A search bar helps locate blocks via hash or index.
+
+🌙 UI Features:
+- Light/Dark mode toggle.
+- Clipboard copy for public/private keys.
+- Signature download in JSON.
+
+-------------------------------------------------------
+3. Backend (Java) Structure
+-------------------------------------------------------
+
+Packages Overview:
+- app: Contains SimpleHttpServer.java, starts the server and maps API routes.
+- wallet: Includes Wallet.java for key pair generation and base64 utilities.
+- blockchain: Contains Transaction.java with methods to sign data and generate hash.
+
+Classes:
+
+a. Wallet.java
+- generate() → creates EC key pair.
+- getPrivateKeyBase64() / getPublicKeyBase64() → base64-encoded keys.
+
+b. Transaction.java
+- signData(String data, String base64PrivateKey) → generates a digital signature.
+- hashTransaction() → returns SHA-256 hash of the transaction.
+
+c. SimpleHttpServer.java
+- Defines two HTTP endpoints: /generate-wallet and /sign-transaction.
+- Adds CORS headers and handles JSON parsing.
+
+-------------------------------------------------------
+4. Project Flow Diagram (textual)
+-------------------------------------------------------
+
+User → [Web Interface]
+     → Wallet Generation (Frontend JS or Backend API)
+     → Inputs: Sender, Receiver, Amount
+     → ↓
+     Sign Transaction → POST to Java Backend
+                      → Signature Response → UI
+     ↓
+Upload Blockchain JSON
+     → Parse + Render Each Block
+     → Click to View Modal
+     → Use Search to Filter Blocks
+
+-------------------------------------------------------
+5. Conclusion
+-------------------------------------------------------
+
+This blockchain simulator bridges frontend interactivity with backend security logic using Java.
+The flow demonstrates real-world blockchain principles: public/private key cryptography, digital
+signatures, transaction validation, and data immutability.
+
+This project can be extended to add mining logic, Merkle trees, and consensus protocols in future
+iterations.

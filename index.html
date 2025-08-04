@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🧱 Blockchain Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body class="dark">
+
+    <h1>🧱 Blockchain Explorer</h1>
+
+    <div style="text-align:center;">
+        <label class="switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
+        <span style="color: #00ffc8;">Toggle Theme</span>
+    </div>
+
+    <!-- Wallet Section -->
+    <section id="walletSection" style="text-align: center; margin: 30px 0;">
+        <button id="generateWallet" class="neon-button">⚡ Generate Wallet</button><br><br>
+
+        <label style="color: #00ffc8; font-family: 'Orbitron', sans-serif;">🔓 Public Key:</label><br>
+        <textarea id="publicKey" readonly class="tx-input" rows="4" cols="60" style="margin-bottom: 20px;"></textarea><br>
+
+        <label style="color: #00ffc8; font-family: 'Orbitron', sans-serif;">🔐 Private Key:</label><br>
+        <textarea id="privateKey" readonly class="tx-input" rows="4" cols="60"></textarea>
+    </section>
+
+    <!-- Transaction Signing -->
+    <section style="text-align: center; margin: 30px 0;">
+        <h2>📝 Create & Sign Transaction</h2>
+        <input type="text" id="toAddress" placeholder="To Address" class="tx-input"><br><br>
+        <input type="number" id="amount" placeholder="Amount" class="tx-input"><br><br>
+        <button id="signTransactionBtn" class="neon-button">🖋️ Sign Transaction</button>
+        <div id="signedTransactionDisplay" style="margin-top: 20px;"></div>
+    </section>
+
+    <!-- Load & Search -->
+    <section style="text-align: center; margin: 30px 0;">
+        <input type="file" id="fileInput" accept=".json">
+        <input type="text" id="searchInput" placeholder="🔍 Search by index or hash..." class="tx-input">
+    </section>
+
+    <!-- Blockchain Viewer -->
+    <div id="blockchainContainer"></div>
+
+    <!-- Modal -->
+    <div  class="modal" id="blockModal">
+        <div class="modal-content" id="modalContent">
+            <span id="closeModal">❌</span>
+            <div id="blockDetails"></div>
+        </div>
+    </div>
+
+    <!-- First: elliptic library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/elliptic/6.6.1/elliptic.min.js"></script>
+
+    <!-- Next: CryptoJS for hashing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+    <!-- Finally: your app's JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

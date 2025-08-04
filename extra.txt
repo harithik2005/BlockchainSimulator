@@ -1,0 +1,1 @@
+here we are using  Liberica JDK Full  for bundles JavaFX directly.
