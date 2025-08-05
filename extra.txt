@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 here we are using  Liberica JDK Full  for bundles JavaFX directly.
+=======
+
+>>>>>>> a8b0d95aedc4fa0a4d9abef3c9bd6a8490c04b9b
